@@ -103,14 +103,39 @@
     });
   }
 
+  function playAnswerTransition(answer) {
+    const overlay = document.getElementById('sceneTransition');
+    const destination = answer === 'YES' ? 'yesEnding' : 'noEnding';
+    if (!overlay || window.HNYAnimation.reducedMotion) {
+      showScreen(destination);
+      return;
+    }
+
+    overlay.classList.remove('curtain-closed', 'curtain-opening');
+    overlay.classList.add('is-active', 'walkers-enter');
+    // Let the companion bunny walk in and join the main bunny first.
+    window.setTimeout(() => overlay.classList.add('curtain-closed'), 1050);
+    // Switch the scene while the curtains fully cover the screen.
+    window.setTimeout(() => {
+      showScreen(destination);
+      overlay.classList.add('curtain-opening');
+    }, 1900);
+    window.setTimeout(() => {
+      overlay.classList.remove('is-active', 'walkers-enter', 'curtain-closed', 'curtain-opening');
+    }, 3050);
+  }
+
   function chooseAnswer(answer) {
     if (answerSubmitted) return;
     answerSubmitted = true;
     clickCount += 1;
     const status = document.getElementById(answer === 'YES' ? 'yesSaveStatus' : 'noSaveStatus');
     if (status) { status.textContent = 'กำลังบันทึกคำตอบ…'; status.dataset.state = 'pending'; }
-    showScreen(answer === 'YES' ? 'yesEnding' : 'noEnding');
+    // Save immediately; the curtain animation runs independently.
     jsonpSave(answer, clickCount);
+    playAnswerTransition(answer);
+    document.getElementById('yesButton').disabled = true;
+    document.getElementById('noButton').disabled = true;
   }
 
   function moveNoButton(countAsClick) {

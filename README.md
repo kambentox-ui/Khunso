@@ -45,3 +45,10 @@ The frontend uses JSONP through a script element to read a small success/failure
 - The YES/NO ending displays pending, success, or failure feedback for the save request.
 - The request includes a cache-busting parameter and reports JSONP load errors with a more specific message.
 - After uploading these files to GitHub, allow Pages to redeploy, then hard-refresh the site (Ctrl+F5) before testing.
+
+
+## Proposal curtain transition update
+- Added `assets/bunny/bunny-companion.png`, a matching companion bunny illustration.
+- Selecting YES or NO immediately starts the existing Google Sheets JSONP save and plays a short companion-walk + pink-curtain close/open transition before revealing the selected ending.
+- The original `Code.gs`, Google Sheets ID, and Apps Script endpoint are unchanged.
+- Upload the updated project files to the existing GitHub Pages repository; no Apps Script redeployment is needed.
