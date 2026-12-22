@@ -3,7 +3,7 @@
   'use strict';
 
   // Replace this value after deploying apps-script/Code.gs as a Web App.
-  const APPS_SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  const APPS_SCRIPT_URL = 'https://script.google.com/u/0/home/projects/1ntfcQw-fDPe6yvj7dG6CAdICT1MNPwa6JofQR-q1H67SryWACLPA3eHW/edit';
   const screens = ['opening', 'greeting', 'proposal', 'yesEnding', 'noEnding'];
   const sessionId = (window.crypto && crypto.randomUUID)
     ? crypto.randomUUID()
