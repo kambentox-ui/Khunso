@@ -78,3 +78,14 @@ button{font:inherit}
  .ending-bunny{height:34svh;width:min(70vw,270px)}.music-toggle{right:10px;top:10px;padding:9px 12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Google Sheets save feedback */
+.save-status {
+  min-height: 1.5em; margin: 10px auto 0; padding: 7px 14px;
+  border-radius: 999px; font-size: .88rem; font-weight: 600;
+  color: #8d6680; background: rgba(255,255,255,.58);
+}
+.save-status[data-state="success"] { color: #28734c; background: rgba(220,252,231,.85); }
+.save-status[data-state="error"] { color: #a33b55; background: rgba(255,228,230,.9); }
+.save-status[data-state="pending"] { color: #8d6680; }

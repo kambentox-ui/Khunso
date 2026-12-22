@@ -12,7 +12,7 @@ The supplied reference image is included as `assets/bunny/bunny-idle.png`. This 
    - Execute as: Me
    - Who has access: Anyone
 6. Copy the Web App URL ending in `/exec`.
-7. In `js/script.js`, replace `PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE` with that URL.
+7. The supplied `js/script.js` is already configured with the Web App URL you provided. If you create a new deployment URL later, replace `APPS_SCRIPT_URL` with the new `/exec` URL.
 8. Commit and push the change to GitHub.
 9. In GitHub repository Settings > Pages, choose Deploy from a branch, select `main` and `/ (root)`, then Save.
 10. Open the published GitHub Pages URL and test YES/NO. Check the `Responses` tab in the Google Sheet.
@@ -25,7 +25,7 @@ The frontend uses JSONP through a script element to read a small success/failure
 
 ## Important behavior
 - The site displays the YES/NO ending immediately after selection; saving happens in the background. The current single-image version cannot visually change the bunny into a true flower-holding or sad pose; it only applies safe whole-image movement and changes the scene mood.
-- The Apps Script JSONP callback logs the result in the browser console. Because a user may close the page or lose connection, the site cannot guarantee that a response was stored unless the callback arrives. Verify the `Responses` sheet during testing.
+- The Apps Script JSONP callback logs the result in the browser console and displays a save status under the YES/NO ending. Because a user may close the page or lose connection, the site cannot guarantee that a response was stored unless the callback arrives. Verify the `Responses` sheet during testing.
 - NO moves away three times on desktop hover or touch attempts; after that it can be selected.
 - The supplied reference image is used for all states until additional matching poses are supplied.
 - Respect for reduced-motion preferences is built in.
@@ -38,3 +38,10 @@ The frontend uses JSONP through a script element to read a small success/failure
 - `js/music.js`: persistent YouTube embed and mute toggle.
 - `apps-script/Code.gs`: validation, sheet creation, duplicate protection and append.
 - `assets/bunny/bunny-idle.png`: supplied character reference.
+
+
+## This configured repair package
+- `js/script.js` includes the Web App URL supplied by the site owner.
+- The YES/NO ending displays pending, success, or failure feedback for the save request.
+- The request includes a cache-busting parameter and reports JSONP load errors with a more specific message.
+- After uploading these files to GitHub, allow Pages to redeploy, then hard-refresh the site (Ctrl+F5) before testing.

@@ -47,37 +47,70 @@
   }
 
   function jsonpSave(answer, clicks) {
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PASTE_YOUR')) {
-      console.warn('Apps Script URL is not configured. Answer was not saved.');
-      return;
-    }
-    const callbackName = `hnyCallback_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
-    const script = document.createElement('script');
-    const timeout = window.setTimeout(() => finish(false, 'หมดเวลารอการยืนยันจากระบบบันทึก'), 12000);
-    function finish(ok, message) {
-      window.clearTimeout(timeout);
-      if (script.parentNode) script.parentNode.removeChild(script);
-      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
-      if (message) console.info(message);
-    }
-    window[callbackName] = (result) => {
-      finish(Boolean(result && result.ok), result && result.message ? result.message : 'ได้รับผลตอบกลับจากระบบ');
-    };
-    const params = new URLSearchParams({
-      action: 'save', answer, clicks: String(clicks), sessionId,
-      callback: callbackName
+    return new Promise((resolve) => {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PASTE_YOUR')) {
+        const message = 'ยังไม่ได้ตั้งค่า Apps Script URL';
+        console.error(message);
+        resolve({ ok: false, message });
+        return;
+      }
+
+      const callbackName = `hnyCallback_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+      const script = document.createElement('script');
+      let settled = false;
+      const cleanup = () => {
+        window.clearTimeout(timeout);
+        script.onerror = null;
+        if (script.parentNode) script.parentNode.removeChild(script);
+        try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+      };
+      const finish = (result) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (result.ok) {
+          console.info('[HNY] บันทึกคำตอบสำเร็จ:', result);
+        } else {
+          console.error('[HNY] บันทึกคำตอบไม่สำเร็จ:', result.message || result);
+        }
+        const status = document.getElementById(answer === 'YES' ? 'yesSaveStatus' : 'noSaveStatus');
+        if (status) {
+          status.textContent = result.ok
+            ? 'บันทึกคำตอบเรียบร้อยแล้ว 💗'
+            : 'ยังบันทึกคำตอบไม่สำเร็จ กรุณาแจ้งผู้สร้างเว็บไซต์';
+          status.dataset.state = result.ok ? 'success' : 'error';
+        }
+        resolve(result);
+      };
+      const timeout = window.setTimeout(() => finish({ ok: false, message: 'หมดเวลารอการยืนยันจาก Google Apps Script' }), 15000);
+
+      window[callbackName] = (result) => finish(result && typeof result === 'object'
+        ? result
+        : { ok: false, message: 'รูปแบบผลตอบกลับไม่ถูกต้อง' });
+      script.onerror = () => finish({ ok: false, message: 'โหลด JSONP จาก Apps Script ไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ Anyone และ URL /exec' });
+
+      const params = new URLSearchParams({
+        action: 'save',
+        answer,
+        clicks: String(clicks),
+        sessionId,
+        callback: callbackName,
+        _: String(Date.now())
+      });
+      script.src = `${APPS_SCRIPT_URL}?${params.toString()}`;
+      script.async = true;
+      document.head.appendChild(script);
     });
-    script.onerror = () => finish(false, 'เชื่อมต่อ Apps Script ไม่สำเร็จ');
-    script.src = `${APPS_SCRIPT_URL}?${params.toString()}`;
-    document.head.appendChild(script);
   }
 
   function chooseAnswer(answer) {
     if (answerSubmitted) return;
     answerSubmitted = true;
     clickCount += 1;
-    jsonpSave(answer, clickCount);
+    const status = document.getElementById(answer === 'YES' ? 'yesSaveStatus' : 'noSaveStatus');
+    if (status) { status.textContent = 'กำลังบันทึกคำตอบ…'; status.dataset.state = 'pending'; }
     showScreen(answer === 'YES' ? 'yesEnding' : 'noEnding');
+    jsonpSave(answer, clickCount);
   }
 
   function moveNoButton(countAsClick) {
