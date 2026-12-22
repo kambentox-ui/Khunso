@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f7">
+  <meta name="description" content="A little New Year surprise for Khun Zo">
+  <title>HNY Surprise 2027 – For Khun Zo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+  </div>
+
+  <button id="musicToggle" class="music-toggle" type="button" aria-label="เปิดหรือปิดเพลง" title="เปิด/ปิดเพลง">
+    <span id="musicIcon" aria-hidden="true">♫</span><span id="musicLabel">เปิดเพลง</span>
+  </button>
+  <p id="musicStatus" class="sr-only" aria-live="polite">เพลงยังไม่เริ่ม</p>
+  <div id="youtubeHost" class="youtube-host" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <section id="opening" class="screen screen-opening active" aria-labelledby="openingTitle">
+      <div class="sparkle sparkle-1">✦</div><div class="sparkle sparkle-2">✧</div>
+      <div class="opening-copy">
+        <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+        <h1 id="openingTitle" class="hny-title">HNY</h1>
+        <p class="year-title">Happy New Year <strong>2027</strong></p>
+      </div>
+      <div class="hero-bunny-wrap">
+        <div class="halo"></div>
+        <img class="bunny bunny-idle" src="assets/bunny/bunny-idle.png" alt="กระต่ายตุ๊กตาสีขาวถือกล่องของขวัญสีชมพู">
+        <div class="gift-glow" aria-hidden="true"></div>
+      </div>
+      <button id="openGift" class="primary-button open-button" type="button">
+        <span>Click to Open Your Gift</span><span aria-hidden="true">♡</span>
+      </button>
+      <p class="tiny-note">made with love, just for you</p>
+    </section>
+
+    <section id="greeting" class="screen" aria-labelledby="greetingTitle" hidden>
+      <div class="section-kicker">A NEW YEAR WISH</div>
+      <h2 id="greetingTitle" class="section-title">คำอวยพรจากใจ 💗</h2>
+      <div class="greeting-layout">
+        <div class="message-card">
+          <p class="typed-line" data-line="HNY นะคับคุณโซ"></p>
+          <p class="typed-line" data-line="ขอให้มีความสุขมากๆในปีใหม่นี้นะ"></p>
+          <p class="typed-line" data-line="เริ่มต้นงาน ขอให้คุณเจอเพื่อนร่วมงานที่ดีนะงับ"></p>
+          <div class="card-heart">♡</div>
+        </div>
+        <div class="greeting-bunny">
+          <img class="bunny bunny-wave" src="assets/bunny/bunny-idle.png" alt="กระต่ายสีขาวน่ารัก">
+          <span class="float-heart">♥</span><span class="float-heart">♡</span>
+        </div>
+      </div>
+      <button id="toQuestion" class="primary-button" type="button">Next <span>→</span></button>
+    </section>
+
+    <section id="proposal" class="screen" aria-labelledby="proposalTitle" hidden>
+      <div class="section-kicker">ONE LITTLE QUESTION</div>
+      <div class="question-bunny">
+        <img class="bunny bunny-curious" src="assets/bunny/bunny-idle.png" alt="กระต่ายสีขาวเอียงตัวอย่างน่ารัก">
+      </div>
+      <div class="question-card">
+        <p class="question-small">I HAVE SOMETHING TO ASK YOU...</p>
+        <h2 id="proposalTitle">Can you be<br class="mobile-break"> my girlfriend?</h2>
+        <div class="answer-buttons" id="answerArea">
+          <button id="yesButton" class="answer-button yes-button" type="button">YES <span>♡</span></button>
+          <button id="noButton" class="answer-button no-button" type="button">NO</button>
+        </div>
+        <p id="questionHint" class="question-hint" aria-live="polite">เลือกคำตอบที่อยู่ในใจได้เลยนะ 💕</p>
+      </div>
+    </section>
+
+    <section id="yesEnding" class="screen ending-screen yes-ending" aria-labelledby="yesTitle" hidden>
+      <div class="celebration" id="celebration" aria-hidden="true"></div>
+      <div class="section-kicker">YOU MADE MY YEAR</div>
+      <h2 id="yesTitle" class="ending-title">Thank You!</h2>
+      <div class="ending-bunny">
+        <img class="bunny bunny-happy" src="assets/bunny/bunny-idle.png" alt="กระต่ายสีขาวกอดของขวัญอย่างมีความสุข">
+      </div>
+      <p class="ending-message">ปี 2027 นี้ ขอให้เราได้สร้าง<br>ความทรงจำดี ๆ ไปด้วยกันนะ 💗</p>
+      <div class="pixel-hearts" aria-hidden="true">♥　♡　♥　✦　♡</div>
+    </section>
+
+    <section id="noEnding" class="screen ending-screen no-ending" aria-labelledby="noTitle" hidden>
+      <div class="rain-layer" aria-hidden="true"></div>
+      <div class="section-kicker">A LITTLE BIT OF BLUE</div>
+      <h2 id="noTitle" class="ending-title">Oh...</h2>
+      <div class="ending-bunny">
+        <img class="bunny bunny-sad" src="assets/bunny/bunny-idle.png" alt="กระต่ายสีขาวถือของขวัญ">
+      </div>
+      <p class="ending-message">ไม่เป็นไรนะ ขอบคุณที่ตอบตามความรู้สึก<br>ขอให้ปีใหม่นี้ใจดีกับคุณโซเสมอ 🤍</p>
+      <button id="backHome" class="secondary-button" type="button">กลับไปหน้าแรก ↺</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">A tiny wish for a wonderful 2027 ✧</footer>
+  <script src="js/animation.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
