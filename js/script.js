@@ -3,7 +3,7 @@
   'use strict';
 
   // Replace this value after deploying apps-script/Code.gs as a Web App.
-  const APPS_SCRIPT_URL = 'https://script.google.com/u/0/home/projects/1ntfcQw-fDPe6yvj7dG6CAdICT1MNPwa6JofQR-q1H67SryWACLPA3eHW/edit';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzTyLFxGnIuMi90p4jTIDdTeEhfpoP2GtHfEAz6kzvHougy2wjgu0BJ02oEZZKV7S0yBw/exec';
   const screens = ['opening', 'greeting', 'proposal', 'yesEnding', 'noEnding'];
   const sessionId = (window.crypto && crypto.randomUUID)
     ? crypto.randomUUID()
