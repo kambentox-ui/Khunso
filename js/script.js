@@ -114,15 +114,15 @@
     overlay.classList.remove('curtain-closed', 'curtain-opening');
     overlay.classList.add('is-active', 'walkers-enter');
     // Let the companion bunny walk in and join the main bunny first.
-    window.setTimeout(() => overlay.classList.add('curtain-closed'), 1050);
+    window.setTimeout(() => overlay.classList.add('curtain-closed'), 1450);
     // Switch the scene while the curtains fully cover the screen.
     window.setTimeout(() => {
       showScreen(destination);
       overlay.classList.add('curtain-opening');
-    }, 1900);
+    }, 2250);
     window.setTimeout(() => {
       overlay.classList.remove('is-active', 'walkers-enter', 'curtain-closed', 'curtain-opening');
-    }, 3050);
+    }, 3450);
   }
 
   function chooseAnswer(answer) {

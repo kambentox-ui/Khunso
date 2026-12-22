@@ -52,3 +52,8 @@ The frontend uses JSONP through a script element to read a small success/failure
 - Selecting YES or NO immediately starts the existing Google Sheets JSONP save and plays a short companion-walk + pink-curtain close/open transition before revealing the selected ending.
 - The original `Code.gs`, Google Sheets ID, and Apps Script endpoint are unchanged.
 - Upload the updated project files to the existing GitHub Pages repository; no Apps Script redeployment is needed.
+
+## Pink storybook redesign + companion curtain scene
+- The screens now use a candy-pink framed storybook style based on the supplied storyboard reference, with responsive layouts for desktop and mobile.
+- On YES or NO, the original bunny waits on stage while the companion bunny walks in from the side and joins paws. The pink curtains then close, the selected ending is switched behind the closed curtains, and the curtains open to reveal that ending.
+- Google Apps Script saving, music behavior, and the existing YES/NO flow remain unchanged.
